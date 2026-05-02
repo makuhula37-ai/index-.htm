@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Decimals Mastery | Form One Mathematics</title>
+  <!-- Google Font & simple styling for a clean, friendly math interface -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f0f7ff 0%, #e9f0fa 100%);
+      font-family: 'Inter', sans-serif;
+      color: #1a2c3e;
+      line-height: 1.5;
+      padding: 1.5rem;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* header section */
+    .hero {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0b2b44, #1e5a7d);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+      margin-bottom: 0.35rem;
+    }
+
+    .badge {
+      background: #2c7da0;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: #2c5a74;
+      margin-top: 0.5rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1rem;
+    }
+
+    /* card grid */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1.75rem;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      border: 1px solid #e2edf7;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid #bfdbfe;
+      padding-bottom: 0.5rem;
+    }
+
+    .card h2 i {
+      font-size: 1.7rem;
+    }
+
+    .place-value-visual {
+      background: #f8fafc;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .digit-chart {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: monospace;
+      font-weight: bold;
+    }
+
+    .place-cell {
+      background: #eef2ff;
+      padding: 0.5rem 0.2rem;
+      border-radius: 12px;
+      min-width: 70px;
+      text-align: center;
+    }
+
+    .place-name {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1e4a76;
+    }
+
+    .place-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0f3b5c;
+    }
+
+    /* interactive examples */
+    .demo-panel {
+      background: #f1f5f9;
+      border-radius: 1.2rem;
+      padding: 1rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1rem 0;
+      align-items: center;
+    }
+
+    input, select {
+      padding: 0.7rem 1rem;
+      border-radius: 60px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      font-family: 'Inter', monospace;
+      background: white;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+
+    button {
+      background: #1f6392;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    button:hover {
+      background: #0f4a6e;
+      transform: scale(0.97);
+    }
+
+    .result {
+      background: white;
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      margin-top: 1rem;
+      font-weight: 500;
+      border-left: 5px solid #3b82f6;
+    }
+
+    .quiz-area {
+      margin-top: 1rem;
+    }
+
+    .quiz-question {
+      background: #fefce8;
+      padding: 0.8rem;
+      border-radius: 1rem;
+      margin: 0.8rem 0;
+    }
+
+    hr {
+      margin: 1.2rem 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b9d0e8, transparent);
+    }
+
+    .footnote {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #2c5a74;
+      background: rgba(255,255,240,0.7);
+      padding: 0.8rem;
+      border-radius: 2rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>📐 Decimals Unlocked <span class="badge">Form One · Mathematics</span></h1>
+    <div class="subhead">✦ Understand place value, compare, add, subtract, multiply & divide decimals — with interactive practice ✦</div>
+  </div>
+
+  <div class="grid-2col">
+    <!-- LEFT COLUMN: Theory + Place value + operations demo -->
+    <div>
+      <!-- Place value card -->
+      <div class="card">
+        <h2>📌 1. Place value of decimals</h2>
+        <p>Every digit after the decimal point has a special name: <strong>tenths, hundredths, thousandths</strong>.</p>
+        <div class="place-value-visual" id="placeValueVisual">
+          <div class="digit-chart" id="digitChart">
+            <!-- dynamic display via js -->
+          </div>
+          <p style="margin-top: 0.75rem; font-size:0.9rem;">👉 Try any decimal: <strong id="exampleNumber">3.147</strong></p>
+          <div class="input-group">
+            <input type="text" id="decimalInput" placeholder="e.g., 45.827" value="3.147">
+            <button id="showPlaceBtn">Show place values</button>
+          </div>
+        </div>
+        <div class="demo-panel">
+          <p><strong>✨ Did you know?</strong> The decimal point separates whole number part from fractional part.</p>
+          <p>🔢 Example: 25.306 = 2 tens + 5 ones + 3 tenths + 0 hundredths + 6 thousandths.</p>
+        </div>
+      </div>
+
+      <!-- Operations: Add & Subtract card -->
+      <div class="card">
+        <h2>➕➖ 2. Adding & Subtracting Decimals</h2>
+        <p><strong>Line up the decimal points</strong> and then add/subtract as usual.</p>
+        <div class="input-group">
+          <input type="text" id="addNum1" placeholder="First decimal" value="12.45">
+          <input type="text" id="addNum2" placeholder="Second decimal" value="7.3">
+          <button id="addBtn">➕ Add</button>
+          <button id="subBtn">➖ Subtract</button>
+        </div>
+        <div id="addSubResult" class="result">💡 Result will appear here</div>
+      </div>
+
+      <!-- Multiplication card -->
+      <div class="card">
+        <h2>✖️ 3. Multiplying Decimals</h2>
+        <p>Multiply as whole numbers, then place decimal point: total decimal places = sum of decimal places in factors.</p>
+        <div class="input-group">
+          <input type="text" id="mulNum1" placeholder="e.g., 3.2" value="3.2">
+          <input type="text" id="mulNum2" placeholder="e.g., 1.5" value="1.5">
+          <button id="mulBtn">✖️ Multiply</button>
+        </div>
+        <div id="mulResult" class="result">Product will appear here</div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: division, rounding, and quiz -->
+    <div>
+      <!-- Division of decimals -->
+      <div class="card">
+        <h2>➗ 4. Dividing Decimals</h2>
+        <p>To divide, <strong>move the decimal point</strong> in divisor and dividend. Then divide as usual.</p>
+        <div class="input-group">
+          <input type="text" id="divNum1" placeholder="Dividend" value="6.24">
+          <input type="text" id="divNum2" placeholder="Divisor" value="1.2">
+          <button id="divBtn">➗ Divide</button>
+        </div>
+        <div id="divResult" class="result">Quotient will appear</div>
+        <div class="demo-panel" style="margin-top: 0.7rem;">
+          <small>✅ Example: 6.24 ÷ 1.2 = (multiply both by 10) → 62.4 ÷ 12 = 5.2</small>
+        </div>
+      </div>
+
+      <!-- Rounding & Comparing -->
+      <div class="card">
+        <h2>🔁 5. Rounding & Comparing</h2>
+        <div>
+          <label><strong>Round this number:</strong></label>
+          <div class="input-group">
+            <input type="text" id="roundNumber" value="4.7682">
+            <select id="roundPlaces">
+              <option value="0">Nearest whole</option>
+              <option value="1">1 decimal (tenths)</option>
+              <option value="2" selected>2 decimals (hundredths)</option>
+              <option value="3">3 decimals (thousandths)</option>
+            </select>
+            <button id="roundBtn">Round it</button>
+          </div>
+          <div id="roundResult" class="result">Rounded value: 4.77</div>
+        </div>
+        <hr>
+        <div>
+          <label><strong>Compare two decimals:</strong></label>
+          <div class="input-group">
+            <input type="text" id="compareA" value="0.35">
+            <input type="text" id="compareB" value="0.350">
+            <button id="compareBtn">Compare</button>
+          </div>
+          <div id="compareResult" class="result">0.35 = 0.350 (equal)</div>
+        </div>
+      </div>
+
+      <!-- Self-check Quiz Card  (interactive mini-quiz)-->
+      <div class="card">
+        <h2>🧠 Quick Check | Practice Zone</h2>
+        <p>Test your understanding with these 4 mixed questions.</p>
+        <div id="quizContainer" class="quiz-area">
+          <!-- questions injected via js -->
+        </div>
+        <button id="checkQuizBtn" style="width:100%; margin-top: 0.5rem;">✔️ Submit Answers</button>
+        <div id="quizFeedback" class="result" style="margin-top: 0.9rem;">Your score will appear here</div>
+      </div>
+    </div>
+  </div>
+  <div class="footnote">
+    🌟 Form One Tip: Always keep decimal points aligned! Use zeros as placeholders when needed. Practice makes perfect.
+  </div>
+</div>
+
+<script>
+  // Helper: parse decimal safely, return number or fallback
+  function parseDecimal(val, fallback = 0) {
+    let num = parseFloat(val);
+    return isNaN(num) ? fallback : num;
+  }
+
+  // ------------------- PLACE VALUE VISUALIZATION -------------------
+  function updatePlaceValue(decimalStr) {
+    let num = parseDecimal(decimalStr, 0);
+    let numFixed = num.toFixed(6); // handle representation
+    let parts = numFixed.split('.');
+    let whole = parts[0];
+    let fraction = parts[1] ? parts[1].replace(/0+$/, '') : '';
+    // pad fraction for clear display but we show actual digits
+    let fracDigits = fraction.split('');
+    
+    let html = `<div class="place-cell"><div class="place-name">Hundreds</div><div class="place-value">${whole.length >= 3 ? whole[whole.length-3] || '0' : '0'}</div></div>
+                <div class="place-cell"><div class="place-name">Tens</div><div class="place-value">${whole.length >= 2 ? whole[whole.length-2] : (whole.length===1 ? '0' : '0')}</div></div>
+                <div class="place-cell"><div class="place-name">Ones</div><div class="place-value">${whole[whole.length-1] || whole || '0'}</div></div>`;
+    // decimal places
+    html += `<div class="place-cell"><div class="place-name">Decimal point</div><div class="place-value">.</div></div>`;
+    html += `<div class="place-cell"><div class="place-name">Tenths</div><div class="place-value">${fracDigits[0] || '0'}</div></div>`;
+    html += `<div class="place-cell"><div class="place-name">Hundredths</div><div class="place-value">${fracDigits[1] || '0'}</div></div>`;
+    html += `<div class="place-cell"><div class="place-name">Thousandths</div><div class="place-value">${fracDigits[2] || '0'}</div></div>`;
+    document.getElementById('digitChart').innerHTML = html;
+    document.getElementById('exampleNumber').innerText = num.toFixed(5).replace(/\.?0+$/, '') || "0";
+  }
+
+  const decimalInput = document.getElementById('decimalInput');
+  const showPlaceBtn = document.getElementById('showPlaceBtn');
+  function refreshPlaceFromInput() {
+    let val = decimalInput.value.trim();
+    if (val === "") val = "0";
+    updatePlaceValue(val);
+  }
+  showPlaceBtn.addEventListener('click', refreshPlaceFromInput);
+  // initial load
+  updatePlaceValue("3.147");
+
+  // -------------- ADD / SUB operation --------------
+  const addNum1 = document.getElementById('addNum1');
+  const addNum2 = document.getElementById('addNum2');
+  const addSubResult = document.getElementById('addSubResult');
+  
+  function computeAdd() {
+    let a = parseDecimal(addNum1.value, 0);
+    let b = parseDecimal(addNum2.value, 0);
+    let sum = a + b;
+    addSubResult.innerHTML = `✨ ${a} + ${b} = <strong>${sum}</strong> (remember to align decimal points!)`;
+  }
+  function computeSub() {
+    let a = parseDecimal(addNum1.value, 0);
+    let b = parseDecimal(addNum2.value, 0);
+    let diff = a - b;
+    addSubResult.innerHTML = `✨ ${a} - ${b} = <strong>${diff}</strong> (line up decimals, borrow if needed)`;
+  }
+  document.getElementById('addBtn').addEventListener('click', computeAdd);
+  document.getElementById('subBtn').addEventListener('click', computeSub);
+  
+  // -------------- Multiplication --------------
+  const mulNum1 = document.getElementById('mulNum1');
+  const mulNum2 = document.getElementById('mulNum2');
+  const mulResult = document.getElementById('mulResult');
+  function multiplyDecimals() {
+    let a = parseDecimal(mulNum1.value, 0);
+    let b = parseDecimal(mulNum2.value, 0);
+    let product = a * b;
+    let decimalPlacesMsg = ` (${a} has ${countDecimalPlaces(a)} decimal places, ${b} has ${countDecimalPlaces(b)} → total ${countDecimalPlaces(a)+countDecimalPlaces(b)} places)`;
+    mulResult.innerHTML = `✖️ Product: <strong>${product}</strong><br><small>${decimalPlacesMsg}</small>`;
+  }
+  function countDecimalPlaces(num) {
+    let str = num.toString();
+    if (str.includes('.')) return str.split('.')[1].length;
+    return 0;
+  }
+  document.getElementById('mulBtn').addEventListener('click', multiplyDecimals);
+  
+  // -------------- Division --------------
+  const divNum1 = document.getElementById('divNum1');
+  const divNum2 = document.getElementById('divNum2');
+  const divResult = document.getElementById('divResult');
+  function divideDecimals() {
+    let dividend = parseDecimal(divNum1.value, 0);
+    let divisor = parseDecimal(divNum2.value, 0);
+    if (divisor === 0) {
+      divResult.innerHTML = "❌ Cannot divide by zero! Enter a non-zero divisor.";
+      return;
+    }
+    let quotient = dividend / divisor;
+    divResult.innerHTML = `➗ Quotient: <strong>${quotient}</strong><br><small>Tip: Multiply dividend & divisor by power of 10 to make divisor whole.</small>`;
+  }
+  document.getElementById('divBtn').addEventListener('click', divideDecimals);
+  
+  // -------------- Rounding --------------
+  const roundNumber = document.getElementById('roundNumber');
+  const roundPlaces = document.getElementById('roundPlaces');
+  const roundResult = document.getElementById('roundResult');
+  function roundingHandler() {
+    let num = parseDecimal(roundNumber.value, 0);
+    let places = parseInt(roundPlaces.value, 10);
+    let factor = Math.pow(10, places);
+    let rounded = Math.round(num * factor) / factor;
+    let description = places === 0 ? "nearest whole" : (places === 1 ? "tenths" : (places === 2 ? "hundredths" : "thousandths"));
+    roundResult.innerHTML = `🔁 ${num} rounded to ${description} = <strong>${rounded}</strong>`;
+  }
+  document.getElementById('roundBtn').addEventListener('click', roundingHandler);
+  roundingHandler(); // initial
+  
+  // -------------- Comparing --------------
+  const compareA = document.getElementById('compareA');
+  const compareB = document.getElementById('compareB');
+  const compareResult = document.getElementById('compareResult');
+  function compareDecimals() {
+    let a = parseDecimal(compareA.value, 0);
+    let b = parseDecimal(compareB.value, 0);
+    let relation = "";
+    if (a > b) relation = ">";
+    else if (a < b) relation = "<";
+    else relation = "=";
+    compareResult.innerHTML = `${a} ${relation} ${b} &nbsp;&nbsp;✅ ${relation === "=" ? "They are equal in value" : (relation === ">" ? "First decimal is greater" : "Second decimal is greater")}`;
+  }
+  document.getElementById('compareBtn').addEventListener('click', compareDecimals);
+  compareDecimals();
+  
+  // ---------- QUIZ SECTION ----------
+  const quizQuestions = [
+    { text: "What is 3.6 + 2.45 ?", type: "text", answer: "6.05", tolerance: 0.001, correctAnswerVal: 6.05 },
+    { text: "Multiply 0.4 × 0.3 = ?", type: "text", answer: "0.12", correctAnswerVal: 0.12 },
+    { text: "Round 7.648 to the nearest hundredth (2 decimal places).", type: "text", answer: "7.65", correctAnswerVal: 7.65 },
+    { text: "Which is larger? 0.099 or 0.1 ? (type '0.099' or '0.1')", type: "text", answer: "0.1", correctAnswerVal: 0.1 }
+  ];
+  
+  function buildQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = "";
+    quizQuestions.forEach((q, idx) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = "quiz-question";
+      qDiv.innerHTML = `
+        <strong>Q${idx+1}.</strong> ${q.text}<br>
+        <input type="text" id="quizAns${idx}" placeholder="Your answer" style="width:80%; margin-top: 8px;" />
+      `;
+      container.appendChild(qDiv);
+    });
+  }
+  buildQuiz();
+  
+  function evaluateQuiz() {
+    let score = 0;
+    let resultsHtml = "";
+    for (let i = 0; i < quizQuestions.length; i++) {
+      const inputElem = document.getElementById(`quizAns${i}`);
+      let userAnswer = inputElem.value.trim();
+      let correct = quizQuestions[i].answer;
+      let isCorrect = false;
+      // numeric tolerant check
+      let numUser = parseFloat(userAnswer);
+      let numCorrect = quizQuestions[i].correctAnswerVal;
+      if (!isNaN(numUser) && !isNaN(numCorrect)) {
+        if (Math.abs(numUser - numCorrect) < 0.001) isCorrect = true;
+      } else if (userAnswer.toLowerCase() === correct.toLowerCase()) {
+        isCorrect = true;
+      }
+      if (isCorrect) score++;
+      resultsHtml += `<strong>Q${i+1}:</strong> ${isCorrect ? "✓ Correct" : "✗ Incorrect (expected " + correct + ")"}<br>`;
+    }
+    const feedbackDiv = document.getElementById('quizFeedback');
+    feedbackDiv.innerHTML = `<span style="font-size:1.1rem;">🎯 Score: ${score} / ${quizQuestions.length}</span><br>${resultsHtml}<br>⭐ Keep practicing decimals!`;
+    if (score === quizQuestions.length) feedbackDiv.style.borderLeftColor = "#10b981";
+    else feedbackDiv.style.borderLeftColor = "#f59e0b";
+  }
+  document.getElementById('checkQuizBtn').addEventListener('click', evaluateQuiz);
+  
+  // Set initial some operation demos for nice placeholder results
+  multiplyDecimals();
+  divideDecimals();
+  computeAdd();
+  // additional sync for rounding example
+  roundingHandler();
+  // sync place value with initial
+  refreshPlaceFromInput();
+  
+  // Bonus: auto-trigger visual updates when decimalInput changes?
+  decimalInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') refreshPlaceFromInput(); });
+  
+  // Also provide extra small inline help for form one: prevent scientific weirdness
+  // All good
+</script>
+</body>
+</html>
